@@ -1,0 +1,83 @@
+{
+  "attribution": {
+    "organisation": null,
+    "display_name": null,
+    "mode": "anonymous"
+  },
+  "photo": {
+    "sha256": "5c12e9463864c28ca51f45dd43ff77321a7de74148f1f7675e22ea1c794ca8b0",
+    "included": true,
+    "filename": "photo.jpg"
+  },
+  "measurement_settings": {
+    "time_weightings": [
+      "Fast",
+      "Slow",
+      "Impulse"
+    ],
+    "frequency_weightings": [
+      "A",
+      "C",
+      "Z"
+    ]
+  },
+  "measurement_quality": {
+    "classification": "indicative"
+  },
+  "calibration": {
+    "method": "Uncalibrated",
+    "status": "indicative"
+  },
+  "notes": "How Loud Is Christmas Cheer?\n\nChristmas celebrations, laughter, music and animated conversations — a wonderful festive atmosphere, but an astonishingly loud acoustic environment!\n\nThis SPL Reference measurement captures the sound exposure during a Christmas party, where the collective energy of people celebrating creates a surprisingly intense and persistent level of noise.\n\nWhat makes this particularly interesting is how quickly we become accustomed to the loudness, gradually raising our voices to be heard above everyone else.\n\nHow much sound exposure do we accumulate over an entire evening without even noticing it?\n\nWe often associate excessive noise with industrial environments, concerts or nightclubs, yet an ordinary Christmas celebration can also deserve our acoustic attention.\n\nEnjoy the festivities, enjoy the company — but spare a thought for your ears. They deserve a Christmas break too!",
+  "environment": {
+    "group_id": "food_drink",
+    "taxonomy_version": "1",
+    "type_id": "pub"
+  },
+  "measurement": {
+    "title": "Christmas A party Can Get Very Loud!",
+    "completed_at_utc": "2026-12-09T16:11:25Z",
+    "duration_seconds": 306.40000000000117
+  },
+  "software": {
+    "analysis_method_version": "spl-reference-1",
+    "build": "3",
+    "name": "DSR SPL Reference",
+    "application_version": "1.1"
+  },
+  "public_location": {
+    "approximate_area": null,
+    "country_name": "United Kingdom",
+    "city": "London",
+    "visibility": "city",
+    "place_name": null,
+    "country_code": "GB",
+    "region": null
+  },
+  "sound_level": {
+    "lcpeak_db_c": 117.75686766351973,
+    "lceq_db_c": 95.93661142071576,
+    "lzeq_db_z": 95.96363074375418,
+    "laeq_db_a": 94.67756262782503,
+    "lafmax_db_a": 104.46722934916849,
+    "lafmin_db_a": 86.4536846986514
+  },
+  "schema_version": "1.0.0",
+  "instrument": {
+    "input_path": "Built-in input",
+    "microphone_display_name": "iPhone microphone",
+    "os_version": "Version 27.2.1 (Build 24B156)",
+    "device_hardware_identifier": "iPhone16,1",
+    "os_name": "iOS"
+  },
+  "identity": {
+    "public_measurement_id": "SPL-2026-000060",
+    "measurement_uuid": "c55797a2-556a-448a-9421-2c1922a647d8",
+    "record_version": "1.0"
+  },
+  "publisher": {
+    "name": "Direct Sound Records",
+    "application": "DSR SPL Reference"
+  },
+  "license": "CC-BY-4.0"
+}
