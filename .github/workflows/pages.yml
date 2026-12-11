@@ -14,20 +14,16 @@ on:
       - ".github/workflows/**"
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
+    permissions:
+      contents: read
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -43,12 +39,45 @@ jobs:
         run: node --check docs/assets/app.js
       - name: Build static HTML, JSON, CSV and photographs
         run: python tools/build_site.py
+      - uses: actions/upload-pages-artifact@v3
+        id: upload
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
+      - name: Wait for the uploaded Pages artifact
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        shell: bash
+        run: |
+          # A finalized upload can briefly be missing from the artifact list.
+          : "${ARTIFACT_ID:?The build did not return a Pages artifact ID}"
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages"
+          for delay in 0 2 4 8 16 30; do
+            sleep "$delay"
+            if gh api "$endpoint" --jq '.artifacts[] | select(.expired == false) | .id' |
+              grep -Fxq "$ARTIFACT_ID"; then
+              echo "Pages artifact $ARTIFACT_ID is available."
+              exit 0
+            fi
+          done
+          echo "::error::Pages artifact $ARTIFACT_ID is still unavailable. Re-run the workflow to rebuild it."
+          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
