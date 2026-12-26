@@ -1,0 +1,83 @@
+{
+  "software": {
+    "build": "3",
+    "name": "DSR SPL Reference",
+    "analysis_method_version": "spl-reference-1",
+    "application_version": "1.1"
+  },
+  "notes": "A sound level measurement recorded during a journey on London’s Jubilee line. The graph highlights a pronounced noise peak as the train brakes, illustrating how sudden increases in sound levels contribute to the acoustic experience of travelling on the London Underground.",
+  "public_location": {
+    "country_code": "GB",
+    "approximate_area": null,
+    "country_name": "United Kingdom",
+    "visibility": "city",
+    "place_name": null,
+    "city": "London",
+    "region": null
+  },
+  "measurement_quality": {
+    "classification": "indicative"
+  },
+  "measurement": {
+    "completed_at_utc": "2026-12-26T13:38:28Z",
+    "duration_seconds": 44.80000000000037,
+    "title": "Jubilee Line Underground"
+  },
+  "photo": {
+    "filename": "photo.jpg",
+    "sha256": "6271cb7f9c0387f4bf1348da1cd269c2865387c2adc097dea7f55d6200f4ba5c",
+    "included": true
+  },
+  "measurement_settings": {
+    "frequency_weightings": [
+      "A",
+      "C",
+      "Z"
+    ],
+    "time_weightings": [
+      "Fast",
+      "Slow",
+      "Impulse"
+    ]
+  },
+  "sound_level": {
+    "lzeq_db_z": 93.96270597598615,
+    "laeq_db_a": 87.15686873608323,
+    "lceq_db_c": 93.5421841961595,
+    "lafmin_db_a": 69.70832860115532,
+    "lafmax_db_a": 100.70964224067865,
+    "lcpeak_db_c": 115.24280779117272
+  },
+  "attribution": {
+    "display_name": null,
+    "organisation": null,
+    "mode": "anonymous"
+  },
+  "calibration": {
+    "status": "indicative",
+    "method": "Uncalibrated"
+  },
+  "environment": {
+    "type_id": "metro_train",
+    "taxonomy_version": "1",
+    "group_id": "transport"
+  },
+  "schema_version": "1.0.0",
+  "instrument": {
+    "os_version": "Version 27.3.1 (Build 24C101)",
+    "input_path": "Built-in input",
+    "microphone_display_name": "iPhone microphone",
+    "device_hardware_identifier": "iPhone16,1",
+    "os_name": "iOS"
+  },
+  "identity": {
+    "public_measurement_id": "SPL-2026-000062",
+    "measurement_uuid": "77b6456a-1330-48cd-9c26-379f536d8b45",
+    "record_version": "1.0"
+  },
+  "publisher": {
+    "name": "Direct Sound Records",
+    "application": "DSR SPL Reference"
+  },
+  "license": "CC-BY-4.0"
+}
